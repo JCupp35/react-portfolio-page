@@ -15,7 +15,12 @@ const LandingSection = () => (
     isDarkBackground
     backgroundColor="#2A4365"
   >
-
+    <VStack>
+      <Avatar name="Pete" size="2xl" src="https://i.pravatar.cc/150?img=7" />
+      <p style={{fontWeight: "bold"}}>{greeting}</p>
+      <Heading mt={12} size="4xl">{bio1}</Heading>
+      <Heading size="4xl">{bio2}</Heading>
+    </VStack>
   </FullScreenSection>
 );
 
