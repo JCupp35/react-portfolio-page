@@ -8,21 +8,28 @@ const Card = ({ title, description, imageSrc }) => {
   // You should be able to implement the component with the elements imported above.
   // Feel free to import other UI components from Chakra UI if you wish to.
   return (
-    <VStack spacing={4}
+    <VStack
+      color="black"
       bg="white"
-      borderRadius="md"
-      boxShadow="md"
-      alignItems="flex-start"
-      overflow="hidden"
+      cursor="pointer" 
+       borderRadius="xl" 
     >
-      <Image src={imageSrc} w="100%" objectFit="cover"/>
-      <Heading pl={4} size="md" color="black">{title}</Heading>
-      <Text pl={4} color="gray.500">{description}</Text>
-      <HStack spacing={2} pb={4}>
-        <Text pl={4} color="black">See more</Text>
-        <FontAwesomeIcon icon={faArrowRight} size="1x" color="black" />
-      </HStack>
-    </VStack>
+      <Image borderRadius="xl" src={imageSrc} alt={title} />
+      <VStack spacing={4} p={4} alignItems="flex-start"> 
+         <HStack justifyContent="space-between" alignItems="center"> 
+           <Heading as="h3" size="md"> 
+             {title} 
+           </Heading> 
+         </HStack> 
+         <Text color="#64748b" fontSize="lg"> 
+           {description} 
+         </Text> 
+         <HStack spacing={2} alignItems="center"> 
+           <p>See more</p> 
+           <FontAwesomeIcon icon={faArrowRight} size="1x" /> 
+         </HStack> 
+       </VStack> 
+     </VStack> 
   );
 };
 
