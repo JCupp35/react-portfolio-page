@@ -1,70 +1,50 @@
-# Getting Started with Create React App
+# Portfolio Page
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
+The **Portfolio Page** is a single-page React application built with JSX as part of the *Advanced React* course on Coursera. The app showcases a personal portfolio for a frontend developer, featuring a header with social media links, a landing section with an avatar and bio, a projects section with cards in a grid, and a contact form. It leverages Chakra UI for styling, Formik and Yup for form handling and validation, and a custom hook for form submission, demonstrating advanced React techniques for building a professional-looking page.
 
-## Available Scripts
+## Functionality
+The app consists of four main sections:
+- **Header**: A fixed header with social media links (e.g., GitHub, LinkedIn) on the left and internal navigation links to "Projects" and "Contact Me" on the right. The header animates (slides up when scrolling down, slides down when scrolling up) using `useRef` and `useEffect`.
+- **Landing Section**: Displays an avatar, a greeting ("Hello, I am Pete!"), and a brief bio ("A frontend developer specialized in React").
+- **Projects Section**: Shows a grid of project cards, each with an image, title, description, and a "See more" link with an arrow icon.
+- **Contact Me Section**: Features a form with fields for name, email, enquiry type, and message, validated using Yup. On submission, it simulates an API call with a 50% chance of success or failure, displaying an alert with the result and resetting the form on success.
 
-In the project directory, you can run:
+This behavior is achieved using Chakra UI components for UI, Formik for form state management, Yup for validation, and custom hooks (`useSubmit`, `useAlertContext`) for submission and alerts.
 
-### `npm start`
+## Project Structure
+- **App.js**: The main React component rendering the `Header`, `LandingSection`, `ProjectsSection`, `ContactMeSection`, `Footer`, and `Alert` components, wrapped in `ChakraProvider` and `AlertProvider`.
+- **components/Header.js**: Implements the header with social media and navigation links, including a scroll-based animation.
+- **components/LandingSection.js**: Displays the avatar, greeting, and bio in a centered layout.
+- **components/ProjectsSection.js**: Renders a grid of project cards using the `Card` component.
+- **components/Card.js**: Defines the UI for individual project cards with an image, title, description, and link.
+- **components/ContactMeSection.js**: Implements the contact form with Formik, Yup, and Chakra UI, handling validation, submission, and alerts.
+- **components/Footer.js**: Displays a simple footer with a name and copyright.
+- **components/Alert.js**: Shows success or error alerts based on form submission results.
+- **hooks/useSubmit.js**: A custom hook to simulate form submission with a random success or failure response.
+- **context/AlertContext.js**: Provides a context for managing and displaying global alerts.
+- **index.js**: Entry point for the React application (not modified in this lab).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Screenshot
+![Portfolio Page Landing Section](assets/output1.png)
+![Portfolio Page Projects Section](assets/output2.png)
+![Portfolio Page Contact Section](assets/output3.png)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies Used
+- **React**: For building the user interface.
+- **JSX**: For writing the component's UI structure.
+- **Chakra UI**: For styled, accessible UI components.
+- **Formik**: For managing form state and submission.
+- **Yup**: For form validation schema.
+- **React Hooks**: Including `useState`, `useEffect`, and `useRef` for state, side effects, and DOM manipulation.
+- **Create React App**: For the development environment.
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Learning Objectives
+This project demonstrates:
+- Building a professional single-page application with multiple sections using React.
+- Using Chakra UI for responsive, styled components.
+- Managing form state and validation with Formik and Yup.
+- Implementing a custom hook (`useSubmit`) for simulated API calls.
+- Using React Context (`AlertContext`) for global state management.
+- Creating a scroll-based animation with `useRef` and `useEffect`.
+- Handling navigation with smooth scrolling to page sections.
